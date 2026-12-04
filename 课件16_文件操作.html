@@ -435,20 +435,21 @@ pre,pre code{page-break-inside:avoid}
 <a href="#" class="nav-link" data-page="2"><span class="nav-status"></span>1. 本节学习目标 </a>
 <a href="#" class="nav-link" data-page="3"><span class="nav-status"></span>2. 为什么需要文件操作？ </a>
 <a href="#" class="nav-link" data-page="4"><span class="nav-status"></span>3. 文件操作的两个核心类 </a>
-<a href="#" class="nav-link" data-page="5"><span class="nav-status"></span>4. File 类 — 一行搞定读和写 </a>
-<a href="#" class="nav-link" data-page="6"><span class="nav-status"></span>5. 异常处理 — try-catch </a>
-<a href="#" class="nav-link" data-page="7"><span class="nav-status"></span>6. 课堂练习1 — 成绩单工具 <span class="nav-badge practice">练习</span></a>
-<a href="#" class="nav-link" data-page="8"><span class="nav-status"></span>7. 本节知识梳理 </a>
-<a href="#" class="nav-link" data-page="9"><span class="nav-status"></span>8. 综合练习 — 简易通讯录 <span class="nav-badge comprehensive">综合</span></a>
-<a href="#" class="nav-link" data-page="10"><span class="nav-status"></span>9. 课堂作业 <span class="nav-badge homework">作业</span></a>
-<a href="#" class="nav-link nav-special" data-page="11"><span class="nav-status"></span>结束页</a>
+<a href="#" class="nav-link" data-page="5"><span class="nav-status"></span>4. 文件路径 — 相对路径与绝对路径 </a>
+<a href="#" class="nav-link" data-page="6"><span class="nav-status"></span>5. File 类 — 一行搞定读和写 </a>
+<a href="#" class="nav-link" data-page="7"><span class="nav-status"></span>6. 异常处理 — try-catch </a>
+<a href="#" class="nav-link" data-page="8"><span class="nav-status"></span>7. 课堂练习1 — 成绩单工具 <span class="nav-badge practice">练习</span></a>
+<a href="#" class="nav-link" data-page="9"><span class="nav-status"></span>8. 本节知识梳理 </a>
+<a href="#" class="nav-link" data-page="10"><span class="nav-status"></span>9. 综合练习 — 简易通讯录 <span class="nav-badge comprehensive">综合</span></a>
+<a href="#" class="nav-link" data-page="11"><span class="nav-status"></span>10. 课堂作业 <span class="nav-badge homework">作业</span></a>
+<a href="#" class="nav-link nav-special" data-page="12"><span class="nav-status"></span>结束页</a>
 
 </nav>
 <div class="main-area" id="mainArea">
     <div class="header-bar">
         <div class="progress-wrap">
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-            <span class="progress-text" id="progressText">0 / 11</span>
+            <span class="progress-text" id="progressText">0 / 12</span>
         </div>
         <div class="mobile-info" id="mobileInfo" onclick="mobileInfoTap()" title="点击选择页面" style="cursor:pointer"><span class="mi-lesson"></span><span class="mi-sep">·</span><span class="mi-page"></span></div>
         <button class="header-btn" id="flatBtn" onclick="toggleFlat()" title="切换分页 / 平铺（平铺便于打印导出 PDF）">📄 平铺</button>
@@ -492,7 +493,7 @@ pre,pre code{page-break-inside:avoid}
 </div>
 <div class="slide" data-page="2"><div class="slide-inner">
 <h1>本节学习目标</h1>
-<div class="goal-grid"><div class="goal-card"><span class="goal-icon">🎯</span><span class="goal-text">理解文件操作的意义——数据从内存持久化到硬盘</span></div><div class="goal-card"><span class="goal-icon">🔍</span><span class="goal-text">掌握 <code>StreamWriter</code>/<code>StreamReader</code> 读写文件及 <code>using</code> 自动关闭</span></div><div class="goal-card"><span class="goal-icon">📝</span><span class="goal-text">掌握 <code>File</code> 类的快捷读写方法（<code>ReadAllText</code>/<code>WriteAllText</code>/<code>AppendAllText</code>）</span></div><div class="goal-card"><span class="goal-icon">💻</span><span class="goal-text">理解异常机制，能用 <code>try-catch</code> 处理文件异常，了解 <code>throw</code> 和 <code>finally</code></span></div><div class="goal-card"><span class="goal-icon">✅</span><span class="goal-text">能综合运用文件操作解决实际问题（成绩管理、通讯录、日志系统）</span></div></div>
+<div class="goal-grid"><div class="goal-card"><span class="goal-icon">🎯</span><span class="goal-text">理解文件操作的意义——数据从内存持久化到硬盘</span></div><div class="goal-card"><span class="goal-icon">🔍</span><span class="goal-text">掌握 <code>StreamWriter</code>/<code>StreamReader</code> 读写文件及 <code>using</code> 自动关闭；能分清<strong>相对路径</strong>和<strong>绝对路径</strong></span></div><div class="goal-card"><span class="goal-icon">📝</span><span class="goal-text">掌握 <code>File</code> 类的快捷读写方法（<code>ReadAllText</code>/<code>WriteAllText</code>/<code>AppendAllText</code>）</span></div><div class="goal-card"><span class="goal-icon">💻</span><span class="goal-text">理解异常机制，能用 <code>try-catch</code> 处理文件异常，了解 <code>throw</code> 和 <code>finally</code></span></div><div class="goal-card"><span class="goal-icon">✅</span><span class="goal-text">能综合运用文件操作解决实际问题（成绩管理、通讯录、日志系统）</span></div></div>
 
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
@@ -506,9 +507,9 @@ pre,pre code{page-break-inside:avoid}
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
 <h1>文件操作的两个核心类</h1>
-<div class="card"><p>C# 用两个类搞定所有文件读写，一个管写、一个管读：</p></div><div class="card"><table><tr><th>类</th><th>方向</th><th>比喻</th><th>核心方法</th></tr><tr><td><code>StreamWriter</code></td><td>程序 → 文件</td><td>把字写在纸上</td><td><code>Write()</code> <code>WriteLine()</code></td></tr><tr><td><code>StreamReader</code></td><td>文件 → 程序</td><td>看书上的字</td><td><code>ReadLine()</code> <code>ReadToEnd()</code></td></tr></table></div><div class="card"><h3>StreamWriter — 写入文件</h3></div><div class="card"><p>注意：<code>StreamWriter</code> 和 <code>StreamReader</code> 都在 <code>System.IO</code> 命名空间里，文件开头要加 <code>using System.IO;</code>。</p></div><div class="card"><p>完整可运行的代码——运行后在项目文件夹里就能看到生成的 <code>test.txt</code>（和 <code>.cs</code> 文件同级）：</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4351177088',this)">复制</button></div>
-<pre id="c_4351177088"><code class="language-csharp">using System;
+<div class="card"><p>C# 用两个类搞定所有文件读写，一个管写、一个管读：</p></div><div class="card"><table><tr><th>类</th><th>方向</th><th>比喻</th><th>核心方法</th></tr><tr><td><code>StreamWriter</code></td><td>程序 → 文件</td><td>把字写在纸上</td><td><code>Write()</code> <code>WriteLine()</code></td></tr><tr><td><code>StreamReader</code></td><td>文件 → 程序</td><td>看书上的字</td><td><code>ReadLine()</code> <code>ReadToEnd()</code></td></tr></table></div><div class="card"><h3>StreamWriter — 写入文件</h3></div><div class="card"><p>注意：<code>StreamWriter</code> 和 <code>StreamReader</code> 都在 <code>System.IO</code> 命名空间里，文件开头要加 <code>using System.IO;</code>。</p></div><div class="card"><p>完整可运行的代码——运行后在项目文件夹里就能看到生成的 <code>test.txt</code>（和 <code>.cs</code> 文件同级）。注意括号里那个 <code>test.txt</code> 不只是<span class="term">文件名</span>，它是<strong>路径</strong>，下一页专门讲：</p></div><div class="prompt-box">
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368789952',this)">复制</button></div>
+<pre id="c_4368789952"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -524,8 +525,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><div class="card"><p>但有个坑——<strong>万一忘了 <code>Close()</code></strong>：</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350891008',this)">复制</button></div>
-<pre id="c_4350891008"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368503936',this)">复制</button></div>
+<pre id="c_4368503936"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -541,8 +542,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><div class="card"><p>后果：文件被你的程序占着，别的程序打不开，你自己都删不掉。</p></div><div class="card"><p>好消息：用 <code>using</code> 解决——离开 <code>{ }</code> 自动关闭：</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350890816',this)">复制</button></div>
-<pre id="c_4350890816"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368503744',this)">复制</button></div>
+<pre id="c_4368503744"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -559,8 +560,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><div class="ok-box"><span class="eico">💡</span> 从这页开始，所有文件操作代码都用 <code>using</code> 包裹。</div><div class="card"><p><code>WriteLine</code> 写完自动换行，<code>Write</code> 不换行：</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350890560',this)">复制</button></div>
-<pre id="c_4350890560"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368503488',this)">复制</button></div>
+<pre id="c_4368503488"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -580,8 +581,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><div class="card"><p>默认每次写入会<strong>清空原文件</strong>，加 <code>true</code> 变成追加：</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350890368',this)">复制</button></div>
-<pre id="c_4350890368"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368503296',this)">复制</button></div>
+<pre id="c_4368503296"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -607,8 +608,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><div class="card"><p><code>new StreamWriter(&quot;文件名&quot;)</code> → 覆盖写入，从头写</p></div><div class="card"><p><code>new StreamWriter(&quot;文件名&quot;, true)</code> → 追加写入，原有内容保留</p></div><div class="card"><h3>StreamReader — 读取文件</h3></div><div class="card"><p>同样用 <code>using</code> 包裹，两种读法：</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350889856',this)">复制</button></div>
-<pre id="c_4350889856"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368502784',this)">复制</button></div>
+<pre id="c_4368502784"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -636,13 +637,31 @@ namespace HelloWorld
         }
     }
 }</code></pre>
-</div><div class="card"><ul><li><code>ReadLine()</code> → 读一行，文件结束返回 null</li><li><code>ReadToEnd()</code> → 一次性读完全部</li></ul></div>
+</div><div class="card"><ul><li><code>ReadLine()</code> → 读一行，文件结束返回 null</li><li><code>ReadToEnd()</code> → 一次性读完全部</li></ul></div><div class="ok-box">写 <code>&quot;test.txt&quot;</code> 就存在项目里，写 <code>@&quot;D:\a\test.txt&quot;</code> 就存到 D 盘——同一个方法，换个字符串结果完全不同。下一页把<span class="term">路径</span>这件事说清楚。</div>
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
+<h1>文件路径 — 相对路径与绝对路径</h1>
+<div class="ok-box">上一页 <code>new StreamWriter(&quot;test.txt&quot;)</code> 括号里那个 <code>test.txt</code>，看着像文件名，其实是<strong>路径</strong>：程序拿这个字符串去硬盘上定位文件，写的是什么位置，就存到哪儿。文件名可以重名，位置不同就是两个不同的文件。</div><div class="card"><table><tr><th>括号里怎么写</th><th>叫法</th><th>实际存到哪</th></tr><tr><td><code>&quot;test.txt&quot;</code></td><td><strong>相对路径</strong></td><td>程序的<span class="term">当前目录</span>（从 VS / VS Code 运行时就是项目文件夹）</td></tr><tr><td><code>&quot;data\\test.txt&quot;</code></td><td>相对路径 + 子文件夹</td><td>项目文件夹下的 <code>data</code> 里（<strong><code>data</code> 文件夹要自己先建好</strong>，程序不会自动建）</td></tr><tr><td><code>@&quot;D:\CSharp\test.txt&quot;</code></td><td><strong>绝对路径</strong></td><td>D 盘的 <code>CSharp</code> 文件夹，跟项目放在哪无关</td></tr></table></div><div class="ok-box"><span class="eico">⚠️</span> 相对路径相对的是<strong>程序运行时所在的目录</strong>，不是 <code>.cs</code> 文件所在的目录。VS / VS Code 里按 F5 或 <code>dotnet run</code>，两者一般就是同一个（项目文件夹）；但双击别处的 exe 启动时，当前目录可能变成别的地方——<strong>文件明明在、程序却说找不到，多半就是这个原因</strong>。</div><div class="card"><p>反斜杠要小心：<code>&quot;D:\temp\a.txt&quot;</code> 里的 <code>\t</code> 会被当成转义符（制表符），路径就废了。两种写法任选（课件8 讲过）：</p></div><div class="card"><ul><li>双写反斜杠：<code>&quot;D:\\temp\\a.txt&quot;</code></li><li>前面加 <code>@</code> 原样输出：<code>@&quot;D:\temp\a.txt&quot;</code></li></ul></div><div class="ok-box"><span class="eico">💡</span> 机房练习<strong>优先用相对路径</strong>（就写 <code>&quot;scores.txt&quot;</code>）：文件跟着项目走，换电脑、换盘符都不用改代码；只有要读 D 盘某个固定位置的现成文件时，才写绝对路径。路径里尽量别带中文和空格。</div><div class="card"><p><strong>找不到文件？先打印当前目录</strong>——这行代码告诉你相对路径到底落在哪：</p></div><div class="prompt-box">
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368507328',this)">复制</button></div>
+<pre id="c_4368507328"><code class="language-csharp">using System;
+
+namespace HelloWorld
+{
+    class Program
+    {
+        static void Main()
+        {
+            Console.WriteLine(Environment.CurrentDirectory);   // 当前目录
+        }
+    }
+}</code></pre>
+</div><div class="ok-box"><span class="eico">📝</span> 运行后打印出来的那一行，就是 <code>&quot;test.txt&quot;</code> 会被创建到的位置。把它复制到资源管理器地址栏一贴，文件就在那儿。</div>
+</div></div>
+<div class="slide" data-page="6"><div class="slide-inner markable">
 <h1>File 类 — 一行搞定读和写</h1>
-<div class="card"><p>StreamReader/Writer 灵活但步骤多。<code>File</code> 类提供快捷方法：</p></div><div class="prompt-box tall">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350891712',this)">复制</button></div>
-<pre id="c_4350891712"><code class="language-csharp">using System;
+<div class="card"><p>StreamReader/Writer 灵活但步骤多。<code>File</code> 类把常用操作压成一行——<strong>括号里第一个参数就是上一页讲的路径，规则完全一样</strong>：</p></div><div class="prompt-box tall">
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368507008',this)">复制</button></div>
+<pre id="c_4368507008"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -675,11 +694,11 @@ namespace HelloWorld
 }</code></pre>
 </div><div class="card"><table><tr><th>方法</th><th>作用</th></tr><tr><td><code>File.WriteAllText(路径, 内容)</code></td><td>写入文本（覆盖）</td></tr><tr><td><code>File.ReadAllText(路径)</code></td><td>读取全部文本</td></tr><tr><td><code>File.WriteAllLines(路径, 数组)</code></td><td>按行写入（覆盖）</td></tr><tr><td><code>File.ReadAllLines(路径)</code></td><td>按行读取，返回数组</td></tr><tr><td><code>File.AppendAllText(路径, 内容)</code></td><td>追加文本</td></tr><tr><td><code>File.Exists(路径)</code></td><td>判断文件是否存在</td></tr></table></div>
 </div></div>
-<div class="slide" data-page="6"><div class="slide-inner markable">
+<div class="slide" data-page="7"><div class="slide-inner markable">
 <h1>异常处理 — try-catch</h1>
 <div class="card"><p>上一页用了 <code>File.ReadAllText()</code> 读文件，但如果文件压根不存在呢？程序直接崩——C# 会在出错时生成一个 <code>Exception</code> 对象（装着错误信息），没人拦截它就一路抛到最外层，程序闪退。</p></div><div class="card"><p>不想让它崩？用 <code>try-catch</code> 兜住：<code>try</code> 里放可能出错的代码，<code>catch</code> 里写怎么善后。</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350888512',this)">复制</button></div>
-<pre id="c_4350888512"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368500288',this)">复制</button></div>
+<pre id="c_4368500288"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -705,8 +724,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><div class="card"><p>常见的文件异常类型，按具体→笼统的顺序写：</p></div><div class="card"><table><tr><th>catch 类型</th><th>捕获场景</th></tr><tr><td><code>FileNotFoundException</code></td><td>文件不存在</td></tr><tr><td><code>DirectoryNotFoundException</code></td><td>文件夹不存在</td></tr><tr><td><code>IOException</code></td><td>读写失败（被占用、无权限等）</td></tr><tr><td><code>Exception</code></td><td>兜底——上面没匹配到的全归它</td></tr></table></div><div class="ok-box"><span class="eico">💡</span> 你还可以主动 <code>throw</code> 异常——在自己的方法里发现不合理参数时抛出去，让调用者用 <code>try-catch</code> 兜住：</div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350887680',this)">复制</button></div>
-<pre id="c_4350887680"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368499456',this)">复制</button></div>
+<pre id="c_4368499456"><code class="language-csharp">using System;
 
 namespace HelloWorld
 {
@@ -736,8 +755,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><div class="card"><p>调用方用 try-catch 接住：</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350887488',this)">复制</button></div>
-<pre id="c_4350887488"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368499264',this)">复制</button></div>
+<pre id="c_4368499264"><code class="language-csharp">using System;
 
 namespace HelloWorld
 {
@@ -777,8 +796,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><div class="card"><p>还有 <code>finally</code>——不管 try 里出不出事，<code>finally</code> 里的代码一定执行。典型场景是关闭文件：</p></div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350887360',this)">复制</button></div>
-<pre id="c_4350887360"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368499136',this)">复制</button></div>
+<pre id="c_4368499136"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -807,7 +826,7 @@ namespace HelloWorld
 }</code></pre>
 </div><div class="ok-box"><span class="eico">💡</span> 代码里那个 <code>?.</code> 是<strong>空条件运算符</strong>：<code>对象?.成员</code> 的意思是<span class="term-q">「<strong>对象不是 null 才调用，是 null 就把这一句整句跳过</strong>」</span>。<br>这里必须这么写：文件不存在时 <code>new StreamReader</code> 直接抛异常，<code>sr</code> 一直是 null，<code>finally</code> 里裸写 <code>sr.Close()</code> 会再抛一个空引用，把真正的异常盖掉。<br>它等价于 <code>if (sr != null) { sr.Close(); }</code>，只是写法更短——两种写法在课件里通用，看到 <code>?.</code> 就当它是<span class="term">先判空再调用</span>。</div><div class="ok-box"><span class="eico">💡</span> 用了 <code>using</code> 就基本不需要手写 <code>finally</code>——它自动帮你调用 <code>Close()</code>，等价于上面整个 try-catch-finally。</div><div class="ok-box"><span class="eico">🤖</span> <strong>AI 定位异常根因</strong>：程序崩了别慌——把完整的异常信息（类型 + 消息 + 堆栈跟踪）贴给 AI，它能帮你快速定位是哪一行、什么原因。但修好代码后必须用课件7教的调试技巧自己走一遍，确保真的修好了。</div>
 </div></div>
-<div class="slide" data-page="7"><div class="slide-inner markable">
+<div class="slide" data-page="8"><div class="slide-inner markable">
 <h1>课堂练习1 — 成绩单工具</h1>
 <div class="ok-box">输入学生成绩保存到文件，再读取计算平均分——一次练写和读。</div><div class="card"><h3>期望输入：</h3></div><div class="card"><h3 class="h-example">代码示例（老师示范讲解）</h3></div><pre class="plain-box"><code>姓名：张三，成绩：85
 姓名：李四，成绩：90  
@@ -816,8 +835,8 @@ namespace HelloWorld
 李四：90分
 王五：78分
 平均分：84.3</code></pre><div class="prompt-box tall">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350893440',this)">复制</button></div>
-<pre id="c_4350893440"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368505280',this)">复制</button></div>
+<pre id="c_4368505280"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -899,8 +918,8 @@ namespace HelloWorld
   <text x="340" y="258" text-anchor="middle" fill="#22c55e" font-size="11" font-family="monospace">平均分：253 / 3 = 84.3</text>
   <text x="40" y="288" fill="#8b9bb4" font-size="10.5" font-family="sans-serif">读之前先 <tspan font-family="monospace">File.Exists()</tspan> 判一下：文件不存在直接读会抛异常。</text>
 </svg><div class="svg-replay-bar"><button class="svg-replay" type="button" onclick="replaySvg(this)" title="重播这张图的动画">↻ 重播</button></div></div><div class="prompt-box tall">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350892992',this)">复制</button></div>
-<pre id="c_4350892992"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368502080',this)">复制</button></div>
+<pre id="c_4368502080"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -927,8 +946,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><button class="fold-toggle solution" onclick="toggleFold(this)"><span class="arrow">▶</span> 📝 查看参考代码</button><div class="fold-content"><div class="ok-box"><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350892736',this)">复制</button></div>
-<pre id="c_4350892736"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368501824',this)">复制</button></div>
+<pre id="c_4368501824"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -955,11 +974,11 @@ namespace HelloWorld
 }</code></pre>
 </div></div></div>
 </div></div>
-<div class="slide" data-page="8"><div class="slide-inner markable">
+<div class="slide" data-page="9"><div class="slide-inner markable">
 <h1>本节知识梳理</h1>
 <div class="card"><p>今天我们一起啃下了这些核心内容：</p></div><div class="card"><ul><li><strong>为什么需要文件操作？</strong>：数据要<span class="term">存下来</span>，关了程序还在</li><li><strong>文件操作的两个核心类</strong>：<code>File</code>（静态快捷）和 <code>StreamReader/Writer</code>（逐行读写）</li><li><strong>File 类 — 一行搞定读和写</strong>：<code>File.ReadAllText</code> / <code>File.WriteAllText</code></li><li><strong>异常处理 — try-catch</strong>：文件不存在等意外用 try-catch 兜住，程序不崩</li></ul></div><div class="ok-box"><span class="eico">💡</span> 接下来是<span class="term">综合练习</span>——不再是单个知识点的小练习，而是把上面这些<strong>串起来</strong>解决一个真实小任务。先自己动手写，实在卡住再看答案。</div>
 </div></div>
-<div class="slide" data-page="9"><div class="slide-inner markable">
+<div class="slide" data-page="10"><div class="slide-inner markable">
 <h1>综合练习 — 简易通讯录</h1>
 <div class="ok-box">通讯录存入文件，支持添加、显示全部、按姓名查找——File 类 + 菜单循环综合应用。</div><div class="card"><h3>期望输入：</h3></div><pre class="plain-box"><code>1（添加）→ 张三 13800138000
 1（添加）→ 李四 13900139000
@@ -995,8 +1014,8 @@ namespace HelloWorld
   <text x="330" y="196" fill="#6b7d97" font-size="9.5" font-family="sans-serif">查找用 StartsWith 比行首——用 Contains 会把「张三丰」也查出来。</text>
   <text x="30" y="290" fill="#8b9bb4" font-size="10.5" font-family="sans-serif">三个功能都落在同一个文件上：一个写、一个整读、一个读着筛——文件本身不会「查」，全靠程序判断。</text>
 </svg><div class="svg-replay-bar"><button class="svg-replay" type="button" onclick="replaySvg(this)" title="重播这张图的动画">↻ 重播</button></div></div><button class="fold-toggle hint" onclick="toggleFold(this)"><span class="arrow">▶</span> 💡 查看提示</button><div class="fold-content"><div class="ok-box"><ul><li><code>File.AppendAllText(文件, 内容)</code> 追加一行，自动处理关闭</li><li><code>File.ReadAllLines(文件)</code> 读全部行返回数组</li><li><code>File.Exists(文件)</code> 判断文件是否存在，读/查前先判断</li><li>查找用 <code>line.StartsWith(关键词)</code></li></ul></div></div><div class="card"><h3 class="h-practice">练习</h3><p>请在下面的模板中补全空白（<code>___</code>）：</p></div><div class="prompt-box tall">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350868928',this)">复制</button></div>
-<pre id="c_4350868928"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368480768',this)">复制</button></div>
+<pre id="c_4368480768"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -1049,8 +1068,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div><button class="fold-toggle solution" onclick="toggleFold(this)"><span class="arrow">▶</span> 📝 查看参考代码</button><div class="fold-content"><div class="ok-box"><div class="prompt-box tall">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350868416',this)">复制</button></div>
-<pre id="c_4350868416"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368480256',this)">复制</button></div>
+<pre id="c_4368480256"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -1104,8 +1123,8 @@ namespace HelloWorld
     }
 }</code></pre>
 </div></div></div><div class="card"><h3>拔高题（选做，自己写，不填空）</h3></div><div class="ok-box">需求：自己用 <code>StreamReader</code> 打开一个文本文件，<strong>逐行读取</strong>并统计：总行数、以及所有行的总字符数（不含换行）。<br>要求：自己写循环读取，不依赖 <code>File.ReadAllLines</code> 一次性读入。</div><button class="fold-toggle solution" onclick="toggleFold(this)"><span class="arrow">▶</span> 💡 查看参考答案（写完再看）</button><div class="fold-content"><div class="ok-box"><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350868096',this)">复制</button></div>
-<pre id="c_4350868096"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368479936',this)">复制</button></div>
+<pre id="c_4368479936"><code class="language-csharp">using System;
 using System.IO;
 
 namespace HelloWorld
@@ -1132,7 +1151,7 @@ namespace HelloWorld
 }</code></pre>
 </div></div></div>
 </div></div>
-<div class="slide" data-page="10"><div class="slide-inner markable">
+<div class="slide" data-page="11"><div class="slide-inner markable">
 <h1>课堂作业</h1>
 <div class="card"><p><em>作业提交方式：</em></p></div><div class="card"><ul><li>打开<strong>课件结束页</strong>上的提交二维码进入问卷，或直接访问 <a href="https://f.wps.cn/g/PWdtgBiE/" target="_blank" rel="noopener">https://f.wps.cn/g/PWdtgBiE/</a></li><li>填写<strong>姓名、学号、课件序号</strong></li><li>把本课件<strong>全部题目的答案</strong>写进<strong>同一个 <code>.cs</code> 文件</strong>（按题号顺序），上传即可</li><li>教师批改后，成绩同步到<strong>腾讯文档</strong>（结束页另一张二维码可查）</li></ul></div><div class="ok-box"><span class="eico">⚠️</span> <strong>提交要求</strong>：姓名、学号、课件序号务必填写准确；答案统一写在同一个 .cs 文件里。</div><div class="card"><h3>题1（3分）</h3><p>编写成绩分析程序：读取 <code>scores.txt</code>（每行格式：<code>姓名 成绩</code>），输出最高分、最低分、平均分和及格率（≥60分的人数/总人数）。用 <code>try-catch</code> 处理文件不存在的情况。</p><ul><li>提示：<code>File.ReadAllLines()</code> + <code>Split(' ')</code> 拆分行</li></ul></div><div class="ok-box">期望输入：<code>scores.txt</code> 含 张三 85 / 李四 90 / 王五 78 / 赵六 55 / 孙七 60</div><div class="svg-fig"><svg class="auto" viewBox="0 0 680 290" width="100%" style="max-width:680px;margin:0 auto;display:block" role="img" aria-label="题1：5 行成绩算出最高 90、最低 55、平均 73.6、及格率 80%">
   <text x="24" y="26" fill="#8b9bb4" font-size="10.5" font-family="sans-serif">一次遍历拿齐四个指标，不用读四遍文件</text>
@@ -1284,8 +1303,8 @@ namespace HelloWorld
   <text x="24" y="250" fill="#8b9bb4" font-size="9.5" font-family="sans-serif">空格 +3 变成 #，看不出原样；-3 就原封不动回来了 —— 所以能无损还原。</text>
   <text x="24" y="272" fill="#6b7d97" font-size="9" font-family="sans-serif">读用 File.ReadAllText，写用 File.WriteAllText；整段文本一次进内存，用 foreach 逐个改。</text>
 </svg><div class="svg-replay-bar"><button class="svg-replay" type="button" onclick="replaySvg(this)" title="重播这张图的动画">↻ 重播</button></div></div><div class="ok-box">验收示范：<ul><li>输出：<code>encrypted.txt → Khoor#Zruog</code></li></ul><ul><li>输出：<code>decrypted.txt → Hello World</code></li></ul></div><div class="ok-box"><span class="eico">💬</span> 代码组织提示<br>- 将以上 4 道题全部写在一个 <code>Main()</code> 里，题2的 Logger 类定义在 Program 类外面<br>- 验收时运行一次即可看到所有题目的输出</div><div class="prompt-box">
-<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4350892480',this)">复制</button></div>
-<pre id="c_4350892480"><code class="language-csharp">using System;
+<div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4368481600',this)">复制</button></div>
+<pre id="c_4368481600"><code class="language-csharp">using System;
 
 namespace HelloWorld
 {
@@ -1311,7 +1330,7 @@ namespace HelloWorld
 }</code></pre>
 </div><div class="ok-box"><span class="eico">🤖</span> <strong>AI 助教</strong>：卡住了？别急着问同学——打开 AI 工具，按课件2四步法试试：先自己想5分钟 → 带分析问 AI → 追问到能讲清 → 关 AI 重写一遍。</div>
 </div></div>
-<div class="slide" data-page="11"><div class="slide-inner end-page">
+<div class="slide" data-page="12"><div class="slide-inner end-page">
 
 <div class="end-thanks">
     <div class="end-left">
@@ -1554,7 +1573,7 @@ function changeFont(d){
 // ========== 幻灯片 ==========
 let slides=document.querySelectorAll('.slide,.cover'),
     navLinks=document.querySelectorAll('.nav-link'),
-    curr=0,total=11,contentTotal=9;
+    curr=0,total=12,contentTotal=10;
 
 // 进度圆点
 // 侧边栏点击
